@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSU Admin — Computer Science University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-theme">
+
+<section id="adminLogin" class="auth">
+  <div class="auth-card">
+    <div class="brand-mark big admin-mark">A</div>
+    <h2>Admin Portal</h2>
+    <p class="muted">Staff access only. Sign in with your admin ID.</p>
+    <form onsubmit="return doAdminLogin(event)">
+      <label>Admin ID or Username
+        <input id="adminId" type="text" placeholder="0300" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input id="adminPass" type="password" placeholder="••••••••" autocomplete="current-password" required>
+      </label>
+      <div id="adminError" class="error hidden"></div>
+      <button class="btn btn-admin btn-block" type="submit">Sign In</button>
+    </form>
+    <div class="demo-hint">
+      <strong>Demo accounts</strong>
+      <span>IDs <code>0300</code> / <code>0301</code> / <code>0302</code> · Password <code>Admin@0300</code> (matches the ID)</span>
+    </div>
+    <a class="linklike" href="index.html">← Student portal</a>
+  </div>
+</section>
+
+<section id="adminDash" class="dash hidden">
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-mark admin-mark">A</div>
+      <div class="brand-text">
+        <span class="brand-name">CSU Admin</span>
+        <span class="brand-sub" id="adminLine"></span>
+      </div>
+    </div>
+    <button class="btn btn-ghost" onclick="doAdminLogout()">Log out</button>
+  </nav>
+
+  <div class="stat-row" id="statRow"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="payments" onclick="switchTab('payments')">Payments <span class="tab-badge" id="badgePayments"></span></button>
+    <button class="tab" data-tab="sheets" onclick="switchTab('sheets')">Sheet approvals <span class="tab-badge" id="badgeSheets"></span></button>
+    <button class="tab" data-tab="materials" onclick="switchTab('materials')">Books control</button>
+    <button class="tab" data-tab="students" onclick="switchTab('students')">Students</button>
+    <button class="tab" data-tab="activity" onclick="switchTab('activity')">Activity</button>
+  </div>
+
+  <div class="panel" id="tab-payments"></div>
+  <div class="panel hidden" id="tab-sheets"></div>
+  <div class="panel hidden" id="tab-materials"></div>
+  <div class="panel hidden" id="tab-students"></div>
+  <div class="panel hidden" id="tab-activity"></div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
